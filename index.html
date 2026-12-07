@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Size Saathi - find your size in every brand</title>
+<style>
+  :root { --bg:#fbf3f5; --card:#ffffff; --ink:#1a1014; --muted:#7d6f75; --line:#efdfe4;
+          --pink:#f9d6e0; --pink-soft:#fdeef3; --wine:#7b1236; --wine-dark:#5e0d29; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+         font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+         -webkit-font-smoothing:antialiased; }
+  .wrap { max-width:680px; margin:0 auto; padding:0 20px; }
+  nav { display:flex; align-items:center; gap:10px; padding:22px 0; font-weight:700; font-size:19px; letter-spacing:-.3px; }
+  .mark { width:28px; height:28px; border-radius:9px; background:var(--wine); color:#fff;
+          display:flex; align-items:center; justify-content:center; font-size:14px; }
+  .hero { padding:28px 0 26px; }
+  .pill { display:inline-block; background:var(--pink); color:var(--wine); font-size:13px; font-weight:600;
+          padding:6px 12px; border-radius:999px; margin-bottom:18px; }
+  h1 { font-size:44px; line-height:1.1; letter-spacing:-1.4px; margin:0 0 14px; font-weight:750; }
+  .sub { color:var(--muted); font-size:17px; line-height:1.55; margin:0; max-width:480px; }
+  .card { background:var(--card); border-radius:22px; padding:22px; box-shadow:0 1px 2px rgba(26,16,20,.04), 0 8px 24px rgba(26,16,20,.05); }
+  .seg { display:flex; background:var(--pink-soft); border-radius:14px; padding:4px; margin-bottom:18px; }
+  .seg button { flex:1; border:0; background:transparent; font:inherit; font-weight:600; font-size:15px; color:var(--muted);
+                padding:11px 0; border-radius:11px; cursor:pointer; transition:all .25s ease; }
+  .seg button.on { background:var(--wine); color:#fff; }
+  .lab { font-size:13px; font-weight:600; color:var(--muted); margin-bottom:8px; }
+  .row { display:flex; gap:12px; }
+  .input { flex:1; display:flex; align-items:center; background:var(--pink-soft); border:2px solid transparent;
+           border-radius:14px; padding:0 16px; transition:all .25s ease; }
+  .input:focus-within { border-color:var(--wine); background:#fff; }
+  .input input { flex:1; min-width:0; border:0; outline:0; background:transparent; font:inherit; font-size:22px; font-weight:650;
+                 color:var(--ink); padding:14px 0; }
+  .input small { color:var(--muted); font-weight:600; }
+  .go { border:0; background:var(--ink); color:#fff; font:inherit; font-weight:650; font-size:16px; padding:0 24px;
+        border-radius:14px; cursor:pointer; transition:all .25s ease; }
+  .go:hover { background:var(--wine); transform:translateY(-1px); }
+  #error { color:var(--wine); font-size:14px; min-height:18px; margin-top:10px; }
+  #summary { margin:6px 4px 14px; font-size:15px; color:var(--muted); font-weight:500; }
+  #summary b { color:var(--ink); }
+  .result { display:flex; justify-content:space-between; align-items:center; gap:16px; background:var(--card);
+            border-radius:18px; padding:16px 18px; margin-bottom:10px; box-shadow:0 1px 2px rgba(26,16,20,.04);
+            opacity:0; transform:translateY(8px); animation:rise .5s ease forwards; transition:box-shadow .25s ease, transform .25s ease; }
+  .result:hover { box-shadow:0 6px 20px rgba(26,16,20,.08); }
+  @keyframes rise { to { opacity:1; transform:none; } }
+  .brand { font-size:17px; font-weight:700; letter-spacing:-.2px; }
+  .cat { font-size:13px; color:var(--muted); margin-top:2px; }
+  .msg { font-size:14px; margin-top:8px; line-height:1.4; }
+  .chip { display:inline-block; font-size:11px; font-weight:700; letter-spacing:.3px; text-transform:uppercase;
+          padding:4px 9px; border-radius:999px; margin-top:8px; background:var(--pink-soft); color:var(--wine); }
+  .chip.fit { background:var(--wine); color:#fff; }
+  .chip.muted { background:#f1eaec; color:var(--muted); }
+  a.chart { display:inline-block; margin-top:8px; margin-left:8px; font-size:13px; font-weight:600; color:var(--wine); text-decoration:none; }
+  a.chart:hover { text-decoration:underline; }
+  .size { min-width:62px; height:62px; padding:0 10px; border-radius:16px; background:var(--pink); color:var(--wine);
+          display:flex; align-items:center; justify-content:center; font-size:22px; font-weight:750; text-align:center; }
+          .size.fit { background:var(--wine); color:#fff; }
+  .size.none { background:#f1eaec; color:var(--muted); font-size:20px; }
+  .more { margin-top:14px; }
+  .more summary { cursor:pointer; font-size:14px; font-weight:600; color:var(--wine); list-style:none; }
+  .more summary::-webkit-details-marker { display:none; }
+  .grid { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:12px; }
+  .grid .input { padding:0 12px; }
+  .grid .input input { font-size:17px; padding:11px 0; }
+  .grid .lab { margin-bottom:4px; }
+  .hint { font-size:12px; color:var(--muted); margin-top:10px; line-height:1.4; }
+  .det { font-size:12px; color:var(--muted); margin-top:6px; line-height:1.5; }
+  .det b { color:var(--ink); }
+  .chip.mixed { background:#fff1d6; color:#8a5a00; }
+  .prof { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:14px; }
+  .prof button { border:0; font:inherit; font-size:13px; font-weight:650; padding:9px 14px; border-radius:12px; cursor:pointer;
+                 background:var(--pink); color:var(--wine); transition:all .25s ease; }
+  .prof button:hover { background:var(--wine); color:#fff; }
+  .prof button.ghost { background:#f1eaec; color:var(--muted); }
+  .prof button.ghost:hover { background:var(--ink); color:#fff; }
+  #profnote { font-size:12px; color:var(--muted); flex-basis:100%; line-height:1.4; }
+  h2.sec { font-size:13px; font-weight:600; color:var(--muted); margin:0 0 8px; }
+  h2.sec.small { font-size:13px; margin:18px 0 0; }
+  h2.sec.outer { font-size:13px; margin:30px 4px 0; }
+  h3.sec2 { font-size:13px; font-weight:600; margin:4px 4px 12px; color:var(--muted); }
+  .love { margin-bottom:4px; }
+  .own { margin-top:26px; }
+  .own .sub2 { font-size:14px; color:var(--muted); line-height:1.5; margin:0 0 14px; }
+  .own .input { margin-bottom:10px; }
+  .own .input input { font-size:17px; padding:12px 0; }
+  .crow { display:grid; grid-template-columns:1.1fr 1fr 1fr; gap:10px; }
+  .crow > * { min-width:0; }
+  .crow .input { padding:0 12px; }
+  .crow .input input { width:100%; }
+  .own .actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:6px; }
+  .own .actions button { border:0; font:inherit; font-size:14px; font-weight:650; padding:11px 16px; border-radius:12px; cursor:pointer;
+                         background:var(--ink); color:#fff; transition:all .25s ease; }
+  .own .actions button:hover { background:var(--wine); }
+  .own .actions button.soft { background:var(--pink); color:var(--wine); }
+  .own .actions button.soft:hover { background:var(--wine); color:#fff; }
+  #ownmsg { font-size:14px; line-height:1.4; margin-top:12px; min-height:18px; color:var(--wine); }
+  #ownmsg.good { color:#1b6e3c; }
+  #ownout { margin-top:14px; }
+  footer { color:var(--muted); font-size:13px; text-align:center; padding:26px 0 50px; }
+  @media (max-width:520px) {
+    h1 { font-size:34px; letter-spacing:-1px; }
+    .row { flex-direction:column; }
+    .go { padding:15px 0; }
+    .grid { grid-template-columns:repeat(2,1fr); }
+    .result { padding:14px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav><div class="mark">S</div>Size Saathi</nav>
+
+  <div class="hero">
+    <div class="pill">Free size finder</div>
+    <h1>Less guessing. More dressing. &#9825;</h1>
+    <p class="sub">Not you ordering three sizes again. Outfit slay, sizing chaos? Never again. Sizes change from brand to brand, so enter your chest measurement, and optionally waist, hip and shoulder, and see what to pick in each brand.</p>
+  </div>
+  <div class="card">
+    <h2 class="sec">Get to know your fit</h2>
+    <div class="seg">
+      <button id="men" class="on" type="button">Men</button>
+      <button id="women" type="button">Women</button>
+    </div>
+    <div class="lab" id="measure-label">Chest size</div>
+    <div class="row">
+      <div class="input"><input id="chest" type="number" step="0.1" min="50" max="200" placeholder="e.g. 94.5"><small>cm</small></div>
+      <button class="go" id="go" type="button">Find my size</button>
+    </div>
+    <details class="more" id="more">
+      <summary>+ Add more measurements (optional)</summary>
+      <div class="grid">
+        <div><div class="lab" id="waist-lab">Waist</div><div class="input"><input id="waist" type="number" step="0.1" min="30" max="250" placeholder="cm"></div></div>
+        <div><div class="lab">Hip</div><div class="input"><input id="hip" type="number" step="0.1" min="30" max="250" placeholder="cm"></div></div>
+        <div><div class="lab">Shoulder</div><div class="input"><input id="shoulder" type="number" step="0.1" min="20" max="100" placeholder="cm"></div></div>
+        <div><div class="lab">Height</div><div class="input"><input id="height" type="number" step="0.1" min="100" max="230" placeholder="cm"></div></div>
+      </div>
+      <div class="hint">Body measurements in cm. Brands that do not publish a measurement show "not published". Garment-based charts only use chest.</div>
+    </details>
+    <h2 class="sec small">Your fit file</h2>
+    <div class="prof">
+      <button id="saveprof" type="button">Save as my profile</button>
+      <button id="clearprof" class="ghost" type="button">Clear profile</button>
+      <div id="profnote"></div>
+    </div>
+    <div id="error"></div>
+  </div>
+
+  <h2 class="sec outer" id="fitcheck" style="display:none">The fit check</h2>
+  <div id="summary"></div>
+  <h3 class="sec2" id="showdown" style="display:none">The size showdown</h3>
+  <div id="results"></div>
+
+  <div class="card own">
+    <h2 class="sec">Brand not here? Add its chart</h2>
+    <p class="sub2">Copy the sizes from the brand's own size chart page. It uses the Men or Women choice and the chest or bust number you typed above.</p>
+    <div class="input"><input id="ownbrand" type="text" maxlength="60" placeholder="Brand name, e.g. XYZ"></div>
+    <div class="input"><input id="ownurl" type="url" placeholder="Link to the brand's size chart page"></div>
+    <div id="ownrows"></div>
+    <div class="actions">
+      <button id="ownadd" class="soft" type="button">+ Add a size</button>
+      <button id="ownfind" type="button">Find my size in this brand</button>
+    </div>
+    <div id="ownout"></div>
+    <div class="actions" id="ownsend" style="display:none">
+      <button id="ownsubmit" class="soft" type="button">Send this chart for review</button>
+    </div>
+    <div id="ownmsg"></div>
+  </div>
+
+  <footer><div class="love">For the love of clothes that actually fit.</div>Sizes come from each brand's own published chart. Always check the chart link before you buy.</footer>
+</div>
+
+<script>
+  var gender = "men";
+  var chestInput = document.getElementById("chest");
+
+  function setGender(g) {
+    gender = g;
+    document.getElementById("men").className = g === "men" ? "on" : "";
+    document.getElementById("women").className = g === "women" ? "on" : "";
+    document.getElementById("measure-label").textContent = g === "men" ? "Chest size" : "Bust size";
+  }
+  document.getElementById("men").onclick = function () { setGender("men"); };
+  document.getElementById("women").onclick = function () { setGender("women"); };
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text) e.textContent = text;
+    return e;
+  }
+
+  function showResult(r) {
+    var box = el("div", "result");
+    var info = el("div");
+    info.appendChild(el("div", "brand", r.brand));
+    info.appendChild(el("div", "cat", r.category));
+
+    var chipText = "Fits you";
+    var chipClass = "chip fit";
+    if (r.status === "closest") { chipText = "Closest size"; chipClass = "chip"; }
+    if (r.status === "between") { chipText = "Between sizes"; chipClass = "chip"; }
+    if (r.status === "too_small") { chipText = "Below chart"; chipClass = "chip muted"; }
+    if (r.status === "too_large") { chipText = "Above chart"; chipClass = "chip muted"; }
+    if (r.status === "mixed") { chipText = "Check the chart"; chipClass = "chip mixed"; }
+    var line = el("div");
+    line.appendChild(el("span", chipClass, chipText));
+
+    var link = el("a", "chart", "Size chart \u2197");
+    link.href = r.source_url;
+    link.target = "_blank";
+    link.rel = "noopener";
+    line.appendChild(link);
+    info.appendChild(line);
+
+    if (r.message && r.status !== "closest") info.appendChild(el("div", "msg", r.message));
+    if (r.details && r.details.length) {
+      var det = el("div", "det");
+      r.details.forEach(function (d, i) {
+        if (i > 0) det.appendChild(document.createTextNode("  \u00b7  "));
+        var label = d.measure.charAt(0).toUpperCase() + d.measure.slice(1) + ": ";
+        det.appendChild(el("b", "", label));
+        var txt = d.size ? d.size : (d.status === "not_published" ? "not published" :
+                  d.status === "not_used" ? "not used (garment chart)" : d.message || "-");
+        if (d.size && d.status === "between") txt = d.size + " (between sizes)";
+        det.appendChild(document.createTextNode(txt));
+      });
+      info.appendChild(det);
+    }
+
+    var size = el("div", "size");
+    if (r.size) {
+      size.textContent = r.size;
+      if (r.status === "fit") size.className = "size fit";
+    } else {
+      size.textContent = "-";
+      size.className = "size none";
+    }
+    box.appendChild(info);
+    box.appendChild(size);
+    return box;
+  }
+
+  function find() {
+    var err = document.getElementById("error");
+    var chest = parseFloat(chestInput.value);
+    err.textContent = "";
+    if (isNaN(chest) || chest < 50 || chest > 200) {
+      err.textContent = "Enter a size between 50 and 200 cm.";
+      return;
+    }
+    var url = "/recommend?chest=" + chest + "&gender=" + gender;
+    var shown = [];
+    ["waist", "hip", "shoulder", "height"].forEach(function (m) {
+      var v = parseFloat(document.getElementById(m).value);
+      if (!isNaN(v)) { url += "&" + m + "=" + v; shown.push(m + " " + v); }
+    });
+    fetch(url)
+      .then(function (res) {
+        if (!res.ok) throw new Error("range");
+        return res.json();
+      })
+      .then(function (data) {
+        document.getElementById("fitcheck").style.display = "block";
+        document.getElementById("showdown").style.display = "block";
+        var out = document.getElementById("results");
+        out.innerHTML = "";
+        data.results.forEach(function (r, i) {
+          var card = showResult(r);
+          card.style.animationDelay = (i * 70) + "ms";
+          out.appendChild(card);
+        });
+        var s = document.getElementById("summary");
+        s.innerHTML = "";
+        s.appendChild(document.createTextNode("Results for "));
+        s.appendChild(el("b", "", chest + " cm" + (shown.length ? ", " + shown.join(" cm, ") + " cm" : "")));
+        s.appendChild(document.createTextNode(" (" + gender + ") across " + data.results.length + (data.results.length === 1 ? " brand" : " brands")));
+      })
+      .catch(function (e) { err.textContent = e.message === "range" ? "One of the numbers is out of range. Check the cm values." : "Could not reach the server. Is it still running in the terminal?"; });
+  }
+
+  // ---- Profile: saved only in this browser (localStorage). No login, nothing is sent to the server. ----
+  var PROFILE_KEY = "sizesaathi_profile";
+  var FIELDS = ["chest", "waist", "hip", "shoulder", "height"];
+
+  function profileNote(text) { document.getElementById("profnote").textContent = text; }
+
+  function readProfile() {
+    try { return JSON.parse(localStorage.getItem(PROFILE_KEY)); } catch (e) { return null; }
+  }
+
+  function applyProfile(p) {
+    setGender(p.gender === "women" ? "women" : "men");
+    var any = false;
+    FIELDS.forEach(function (f) {
+      var v = p[f];
+      document.getElementById(f).value = (typeof v === "number" && !isNaN(v)) ? v : "";
+      if (f !== "chest" && typeof v === "number") any = true;
+    });
+    if (any) document.getElementById("more").open = true;
+  }
+
+  function saveProfile() {
+    var err = document.getElementById("error");
+    var chest = parseFloat(chestInput.value);
+    err.textContent = "";
+    if (isNaN(chest) || chest < 50 || chest > 200) {
+      err.textContent = "Enter your chest or bust (50 to 200 cm) before saving.";
+      return;
+    }
+    var p = { gender: gender, chest: chest };
+    FIELDS.forEach(function (f) {
+      var v = parseFloat(document.getElementById(f).value);
+      if (f !== "chest" && !isNaN(v)) p[f] = v;
+    });
+    try {
+      localStorage.setItem(PROFILE_KEY, JSON.stringify(p));
+      profileNote("Saved. This profile stays in this browser only, nothing is sent anywhere. Change the numbers and press Save again to edit it.");
+    } catch (e) {
+      profileNote("Could not save in this browser (private mode or blocked storage).");
+    }
+  }
+  function clearProfile() {
+    try { localStorage.removeItem(PROFILE_KEY); } catch (e) {}
+    FIELDS.forEach(function (f) { document.getElementById(f).value = ""; });
+    document.getElementById("results").innerHTML = "";
+    document.getElementById("summary").innerHTML = "";
+    document.getElementById("fitcheck").style.display = "none";
+    document.getElementById("showdown").style.display = "none";
+    document.getElementById("error").textContent = "";
+    profileNote("Profile cleared from this browser.");
+  }
+
+  document.getElementById("saveprof").onclick = saveProfile;
+  document.getElementById("clearprof").onclick = clearProfile;
+
+  var saved = readProfile();
+  if (saved && typeof saved.chest === "number") {
+    applyProfile(saved);
+    profileNote("Your saved profile is filled in. Press Find my size, or change the numbers and Save again.");
+  } else {
+    profileNote("Optional: save your measurements in this browser so you do not retype them. No login.");
+  }
+
+  document.getElementById("go").onclick = find;
+  chestInput.addEventListener("keydown", function (e) { if (e.key === "Enter") find(); });
+  ["waist", "hip", "shoulder", "height"].forEach(function (m) {
+    document.getElementById(m).addEventListener("keydown", function (e) { if (e.key === "Enter") find(); });
+  });
+
+  // ---- Add your own chart (a brand that is not in the list) ----
+  var ownRows = document.getElementById("ownrows");
+  var ownMsg = document.getElementById("ownmsg");
+
+  function addOwnRow(size, low, high) {
+    var row = el("div", "crow");
+    [["size", "text", "Size, e.g. M", size], ["low", "number", "From (cm)", low], ["high", "number", "To (cm)", high]].forEach(function (f) {
+      var wrap = el("div", "input");
+      var inp = document.createElement("input");
+      inp.type = f[1]; inp.placeholder = f[2]; inp.className = "own-" + f[0];
+      if (f[1] === "number") inp.step = "0.1";
+      if (f[1] === "text") inp.maxLength = 12;
+      if (f[3] !== undefined) inp.value = f[3];
+      wrap.appendChild(inp);
+      row.appendChild(wrap);
+    });
+    ownRows.appendChild(row);
+  }
+  addOwnRow("S"); addOwnRow("M"); addOwnRow("L");
+  document.getElementById("ownadd").onclick = function () {
+    if (ownRows.children.length < 15) addOwnRow();
+  };
+
+  function ownPayload() {
+    var sizes = [];
+    Array.prototype.forEach.call(ownRows.children, function (row) {
+      var size = row.querySelector(".own-size").value.trim();
+      var lo = parseFloat(row.querySelector(".own-low").value);
+      var hi = parseFloat(row.querySelector(".own-high").value);
+      if (!size && isNaN(lo) && isNaN(hi)) return;
+      if (isNaN(hi)) hi = lo;   // one number per size is fine
+      sizes.push({ size: size, low: isNaN(lo) ? 0 : lo, high: isNaN(hi) ? 0 : hi });
+    });
+    var chest = parseFloat(chestInput.value);
+    return { brand: document.getElementById("ownbrand").value, gender: gender,
+             source_url: document.getElementById("ownurl").value, sizes: sizes,
+             chest: isNaN(chest) ? null : chest };
+  }
+
+  function ownPost(path, body, done) {
+    ownMsg.className = ""; ownMsg.textContent = "";
+    fetch(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
+      .then(function (r) { if (!r.ok) throw new Error("bad"); return r.json(); })
+      .then(function (d) {
+        if (!d.ok) { ownMsg.textContent = d.problems.join(" "); return; }
+        done(d);
+      })
+      .catch(function () { ownMsg.textContent = "Check the numbers. Could not use this chart."; });
+  }
+
+  document.getElementById("ownfind").onclick = function () {
+    var body = ownPayload();
+    ownPost("/custom/match", body, function (d) {
+      var r = d.result;
+      r.brand = body.brand.trim();
+      r.category = (gender === "women" ? "Women" : "Men") + " (your chart)";
+      r.source_url = body.source_url.trim().indexOf("http") === 0 ? body.source_url.trim() : "#";
+      var out = document.getElementById("ownout");
+      out.innerHTML = "";
+      out.appendChild(showResult(r));
+      document.getElementById("ownsend").style.display = "flex";
+    });
+  };
+  document.getElementById("ownsubmit").onclick = function () {
+    var body = ownPayload();
+    ownPost("/custom/submit", body, function () {
+      ownMsg.className = "good";
+      ownMsg.textContent = "Sent. It joins the site for everyone once it is checked.";
+      document.getElementById("ownsend").style.display = "none";
+    });
+  };
+</script>
+</body>
+</html>

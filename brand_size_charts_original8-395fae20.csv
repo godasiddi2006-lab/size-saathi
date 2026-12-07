@@ -1,0 +1,53 @@
+brand,category,size,chest_low_cm,chest_high_cm,measure_type,source_url,note
+Levi's,Men tops,XS,81.3,86.4,body,https://www.levi.com/GB/en_GB/info/sizechart,Global (UK) Levi's page; India store page has no chart text
+Levi's,Men tops,S,88.9,94,body,https://www.levi.com/GB/en_GB/info/sizechart,Global (UK) Levi's page; India store page has no chart text
+Levi's,Men tops,M,96.5,101.6,body,https://www.levi.com/GB/en_GB/info/sizechart,Global (UK) Levi's page; India store page has no chart text
+Levi's,Men tops,L,104.1,109.2,body,https://www.levi.com/GB/en_GB/info/sizechart,Global (UK) Levi's page; India store page has no chart text
+Levi's,Men tops,XL,111.8,116.8,body,https://www.levi.com/GB/en_GB/info/sizechart,Global (UK) Levi's page; India store page has no chart text
+Levi's,Men tops,XXL,119.4,124.5,body,https://www.levi.com/GB/en_GB/info/sizechart,Global (UK) Levi's page; India store page has no chart text
+Levi's,Men tops,3XL,127,132.1,body,https://www.levi.com/GB/en_GB/info/sizechart,Global (UK) Levi's page; India store page has no chart text
+H&M,Men tops,XS,84,84,body,https://www.hm.com/xk/customer-service/sizeguide/men/,H&M global (Kosovo) size guide; India page only shows chart inside product pages
+H&M,Men tops,S,88,92,body,https://www.hm.com/xk/customer-service/sizeguide/men/,H&M global (Kosovo) size guide; India page only shows chart inside product pages
+H&M,Men tops,M,96,100,body,https://www.hm.com/xk/customer-service/sizeguide/men/,H&M global (Kosovo) size guide; India page only shows chart inside product pages
+H&M,Men tops,L,104,108,body,https://www.hm.com/xk/customer-service/sizeguide/men/,H&M global (Kosovo) size guide; India page only shows chart inside product pages
+H&M,Men tops,XL,112,116,body,https://www.hm.com/xk/customer-service/sizeguide/men/,H&M global (Kosovo) size guide; India page only shows chart inside product pages
+H&M,Men tops,2XL,120,124,body,https://www.hm.com/xk/customer-service/sizeguide/men/,H&M global (Kosovo) size guide; India page only shows chart inside product pages
+Westside,Men topwear (WES Casuals),XS,91,91,single value (chest point),https://www.westside.com/pages/wes-casuals-men-topwear,Chart is per sub-brand; this is WES Casuals; Nuon differs
+Westside,Men topwear (WES Casuals),S,96,96,single value (chest point),https://www.westside.com/pages/wes-casuals-men-topwear,Chart is per sub-brand; this is WES Casuals; Nuon differs
+Westside,Men topwear (WES Casuals),M,101,101,single value (chest point),https://www.westside.com/pages/wes-casuals-men-topwear,Chart is per sub-brand; this is WES Casuals; Nuon differs
+Westside,Men topwear (WES Casuals),L,106,106,single value (chest point),https://www.westside.com/pages/wes-casuals-men-topwear,Chart is per sub-brand; this is WES Casuals; Nuon differs
+Westside,Men topwear (WES Casuals),XL,111,111,single value (chest point),https://www.westside.com/pages/wes-casuals-men-topwear,Chart is per sub-brand; this is WES Casuals; Nuon differs
+Westside,Men topwear (WES Casuals),2XL,116,116,single value (chest point),https://www.westside.com/pages/wes-casuals-men-topwear,Chart is per sub-brand; this is WES Casuals; Nuon differs
+Westside,Men topwear (WES Casuals),3XL,121,121,single value (chest point),https://www.westside.com/pages/wes-casuals-men-topwear,Chart is per sub-brand; this is WES Casuals; Nuon differs
+Bewakoof,Men tops,S,97,97,body chest (single value),https://www.bewakoof.com/blog/size-chart-for-men/,"Official Bewakoof blog; garment chest chart also on page (S 96.5, M 101.6, L 106.7, XL 111.8)"
+Bewakoof,Men tops,M,102,102,body chest (single value),https://www.bewakoof.com/blog/size-chart-for-men/,"Official Bewakoof blog; garment chest chart also on page (S 96.5, M 101.6, L 106.7, XL 111.8)"
+Bewakoof,Men tops,L,107,107,body chest (single value),https://www.bewakoof.com/blog/size-chart-for-men/,"Official Bewakoof blog; garment chest chart also on page (S 96.5, M 101.6, L 106.7, XL 111.8)"
+Bewakoof,Men tops,XL,112,112,body chest (single value),https://www.bewakoof.com/blog/size-chart-for-men/,"Official Bewakoof blog; garment chest chart also on page (S 96.5, M 101.6, L 106.7, XL 111.8)"
+Bewakoof,Men tops,2XL,117,117,body chest (single value),https://www.bewakoof.com/blog/size-chart-for-men/,"Official Bewakoof blog; garment chest chart also on page (S 96.5, M 101.6, L 106.7, XL 111.8)"
+Bewakoof,Men tops,3XL,122,122,body chest (single value),https://www.bewakoof.com/blog/size-chart-for-men/,"Official Bewakoof blog; garment chest chart also on page (S 96.5, M 101.6, L 106.7, XL 111.8)"
+Bewakoof,Men tops,4XL,127,127,body chest (single value),https://www.bewakoof.com/blog/size-chart-for-men/,"Official Bewakoof blog; garment chest chart also on page (S 96.5, M 101.6, L 106.7, XL 111.8)"
+The Souled Store,Men relaxed-fit T-shirt,XS,91.4,91.4,"body chest (to fit, inches converted)",https://shop.thesouledstore.com/en-us/products/solids-black-mens-relaxed-fit-tshirt,US store page; oversized fits have bigger garment chest
+The Souled Store,Men relaxed-fit T-shirt,S,96.5,96.5,"body chest (to fit, inches converted)",https://shop.thesouledstore.com/en-us/products/solids-black-mens-relaxed-fit-tshirt,US store page; oversized fits have bigger garment chest
+The Souled Store,Men relaxed-fit T-shirt,M,101.6,101.6,"body chest (to fit, inches converted)",https://shop.thesouledstore.com/en-us/products/solids-black-mens-relaxed-fit-tshirt,US store page; oversized fits have bigger garment chest
+The Souled Store,Men relaxed-fit T-shirt,L,106.7,106.7,"body chest (to fit, inches converted)",https://shop.thesouledstore.com/en-us/products/solids-black-mens-relaxed-fit-tshirt,US store page; oversized fits have bigger garment chest
+The Souled Store,Men relaxed-fit T-shirt,XL,111.8,111.8,"body chest (to fit, inches converted)",https://shop.thesouledstore.com/en-us/products/solids-black-mens-relaxed-fit-tshirt,US store page; oversized fits have bigger garment chest
+The Souled Store,Men relaxed-fit T-shirt,XXL,116.8,116.8,"body chest (to fit, inches converted)",https://shop.thesouledstore.com/en-us/products/solids-black-mens-relaxed-fit-tshirt,US store page; oversized fits have bigger garment chest
+The Souled Store,Men relaxed-fit T-shirt,XXXL,121.9,121.9,"body chest (to fit, inches converted)",https://shop.thesouledstore.com/en-us/products/solids-black-mens-relaxed-fit-tshirt,US store page; oversized fits have bigger garment chest
+Style Union,Men sweatshirt,XS,96.5,96.5,garment chest,https://styleunion.in/pages/mens-sweatshirt,"Garment measurement, not body"
+Style Union,Men sweatshirt,S,102,102,garment chest,https://styleunion.in/pages/mens-sweatshirt,"Garment measurement, not body"
+Style Union,Men sweatshirt,M,107,107,garment chest,https://styleunion.in/pages/mens-sweatshirt,"Garment measurement, not body"
+Style Union,Men sweatshirt,L,112,112,garment chest,https://styleunion.in/pages/mens-sweatshirt,"Garment measurement, not body"
+Style Union,Men sweatshirt,XL,117,117,garment chest,https://styleunion.in/pages/mens-sweatshirt,"Garment measurement, not body"
+Style Union,Men sweatshirt,XXL,122,122,garment chest,https://styleunion.in/pages/mens-sweatshirt,"Garment measurement, not body"
+Manyavar,Men kurta,S (36),91,91,body chest (single value),https://www.manyavar.com/en-in/only-kurta/white-elegance-kurta/UC137519.html,"Manyavar S is 36, one size smaller than usual"
+Manyavar,Men kurta,M (38),97,97,body chest (single value),https://www.manyavar.com/en-in/only-kurta/white-elegance-kurta/UC137519.html,"Manyavar S is 36, one size smaller than usual"
+Manyavar,Men kurta,L (40),102,102,body chest (single value),https://www.manyavar.com/en-in/only-kurta/white-elegance-kurta/UC137519.html,"Manyavar S is 36, one size smaller than usual"
+Manyavar,Men kurta,XL (42),107,107,body chest (single value),https://www.manyavar.com/en-in/only-kurta/white-elegance-kurta/UC137519.html,"Manyavar S is 36, one size smaller than usual"
+Manyavar,Men kurta,XXL (44),112,112,body chest (single value),https://www.manyavar.com/en-in/only-kurta/white-elegance-kurta/UC137519.html,"Manyavar S is 36, one size smaller than usual"
+Manyavar,Men kurta,XXXL (46),117,117,body chest (single value),https://www.manyavar.com/en-in/only-kurta/white-elegance-kurta/UC137519.html,"Manyavar S is 36, one size smaller than usual"
+Manyavar,Men kurta,4XL (48),122,122,body chest (single value),https://www.manyavar.com/en-in/only-kurta/white-elegance-kurta/UC137519.html,"Manyavar S is 36, one size smaller than usual"
+Biba,Women kurtas (bust),S (32),81,84,body bust,https://www.biba.in/on/demandware.store/Sites-Biba-Site/en_IN/Product-SizeGuide?pid=BIBACHI17498AW21LAV,Women's brand; bust. Page continues to larger sizes; I captured first 5 rows
+Biba,Women kurtas (bust),M (34),86,89,body bust,https://www.biba.in/on/demandware.store/Sites-Biba-Site/en_IN/Product-SizeGuide?pid=BIBACHI17498AW21LAV,Women's brand; bust. Page continues to larger sizes; I captured first 5 rows
+Biba,Women kurtas (bust),L (36),91,94,body bust,https://www.biba.in/on/demandware.store/Sites-Biba-Site/en_IN/Product-SizeGuide?pid=BIBACHI17498AW21LAV,Women's brand; bust. Page continues to larger sizes; I captured first 5 rows
+Biba,Women kurtas (bust),XL (38),97,99,body bust,https://www.biba.in/on/demandware.store/Sites-Biba-Site/en_IN/Product-SizeGuide?pid=BIBACHI17498AW21LAV,Women's brand; bust. Page continues to larger sizes; I captured first 5 rows
+Biba,Women kurtas (bust),XXL (40),102,104,body bust,https://www.biba.in/on/demandware.store/Sites-Biba-Site/en_IN/Product-SizeGuide?pid=BIBACHI17498AW21LAV,Women's brand; bust. Page continues to larger sizes; I captured first 5 rows

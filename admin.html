@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Size Saathi admin - add a brand</title>
+<style>
+  :root { --bg:#fbf3f5; --card:#ffffff; --ink:#1a1014; --muted:#7d6f75; --line:#efdfe4;
+          --pink:#f9d6e0; --wine:#7b1236; --wine-dark:#5e0d29; --bad:#b3261e; --good:#1b6e3c; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+         font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  .wrap { max-width:680px; margin:0 auto; padding:0 20px 60px; }
+  nav { display:flex; align-items:center; gap:10px; padding:22px 0; font-weight:700; font-size:19px; }
+  .mark { width:28px; height:28px; border-radius:9px; background:var(--wine); color:#fff;
+          display:flex; align-items:center; justify-content:center; font-size:14px; }
+  h1 { font-size:30px; letter-spacing:-.8px; margin:6px 0 8px; }
+  p.sub { color:var(--muted); line-height:1.5; margin:0 0 20px; }
+  .card { background:var(--card); border-radius:22px; padding:22px; margin-bottom:18px;
+          box-shadow:0 1px 2px rgba(60,10,30,.06), 0 8px 24px rgba(60,10,30,.06); }
+  h2 { font-size:18px; margin:0 0 12px; }
+  input[type=file], input[type=password] { width:100%; padding:12px; border:1px solid var(--line);
+          border-radius:12px; font-size:15px; margin-bottom:12px; background:#fff; }
+  button { background:var(--wine); color:#fff; border:0; border-radius:12px; padding:13px 20px;
+           font-size:15px; font-weight:600; cursor:pointer; }
+  button:hover { background:var(--wine-dark); }
+  button.small { padding:7px 12px; font-size:13px; background:#f1eaec; color:var(--wine); }
+  .ok { color:var(--good); font-weight:600; margin-top:12px; }
+  .bad { color:var(--bad); margin-top:12px; line-height:1.5; }
+  .item { display:flex; justify-content:space-between; align-items:center; gap:10px;
+          padding:10px 0; border-top:1px solid var(--line); font-size:15px; }
+  .item span.g { color:var(--muted); font-size:13px; margin-left:6px; }
+  .item a { color:var(--wine); font-size:13px; margin-left:8px; }
+  code { background:#f6ecef; padding:2px 6px; border-radius:6px; font-size:12px; display:inline-block; max-width:100%; overflow-wrap:anywhere; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav><div class="mark">S</div>Size Saathi</nav>
+  <h1>Add or update a brand</h1>
+  <p class="sub">Upload a CSV file with one brand's size chart. It goes into the database and shows up on the main page straight away.</p>
+
+  <div class="card">
+    <h2>1. Choose the CSV file</h2>
+    <p class="sub" style="margin-bottom:12px">First 8 columns:<br><code>brand,category,size,chest_low_cm,chest_high_cm,measure_type,source_url,note</code><br>Optional extra columns (leave a cell empty if the brand does not publish it):<br><code>waist_low_cm,waist_high_cm,hip_low_cm,hip_high_cm,shoulder_low_cm,shoulder_high_cm,height_low_cm,height_high_cm</code><br>A chart that is already in the database is replaced by the one in your file.</p>
+    <div id="keybox" style="display:none">
+      <input type="password" id="key" placeholder="Admin key">
+    </div>
+    <input type="file" id="file" accept=".csv,text/csv">
+    <button id="send">Add to database</button>
+    <div id="msg"></div>
+  </div>
+
+  <div class="card">
+    <h2>Sent by shoppers</h2>
+    <p class="sub" style="margin-bottom:8px">Open the link, compare the numbers with the brand's own chart, then approve or reject.</p>
+    <div id="pending">Loading...</div>
+  </div>
+
+  <div class="card">
+    <h2>Download the current charts</h2>
+    <p class="sub" style="margin-bottom:12px">Gets one CSV with every chart, including approved shopper charts. Use it to keep your changes if the site restarts.</p>
+    <button id="export">Download CSV</button>
+  </div>
+
+  <div class="card">
+    <h2>Charts in the database</h2>
+    <div id="list">Loading...</div>
+  </div>
+  <p class="sub"><a href="/" style="color:var(--wine)">Back to the size finder</a></p>
+</div>
+<script>
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text) e.textContent = text;
+    return e;
+  }
+  var msg = document.getElementById("msg");
+  function keyValue() { return document.getElementById("key").value; }
+
+  function loadList() {
+    fetch("/brands").then(function (r) { return r.json(); }).then(function (data) {
+      var box = document.getElementById("list");
+      box.innerHTML = "";
+      data.brands.forEach(function (b) {
+        var row = el("div", "item");
+        var label = el("div", "", b.brand);
+        label.appendChild(el("span", "g", b.category + " (" + b.gender + ")"));
+        var del = el("button", "small", "Remove");
+        del.onclick = function () {
+          if (!confirm("Remove " + b.brand + " / " + b.category + "?")) return;
+          fetch("/admin/chart?brand=" + encodeURIComponent(b.brand) +
+                "&category=" + encodeURIComponent(b.category) +
+                "&key=" + encodeURIComponent(keyValue()), { method: "DELETE" })
+            .then(function (r) {
+              if (!r.ok) { msg.className = "bad"; msg.textContent = "Could not remove (wrong key?)."; return; }
+              msg.className = "ok"; msg.textContent = "Removed " + b.brand + " / " + b.category + ".";
+              loadList();
+            });
+        };
+        row.appendChild(label);
+        row.appendChild(del);
+        box.appendChild(row);
+      });
+    });
+  }
+
+  document.getElementById("send").onclick = function () {
+    var f = document.getElementById("file").files[0];
+    msg.textContent = ""; msg.className = "";
+    if (!f) { msg.className = "bad"; msg.textContent = "Choose a CSV file first."; return; }
+    var reader = new FileReader();
+    reader.onload = function () {
+      fetch("/admin/upload", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ csv_text: reader.result, key: keyValue() })
+      }).then(function (r) {
+        if (r.status === 401) throw new Error("Wrong admin key.");
+        return r.json();
+      }).then(function (d) {
+        if (d.ok) {
+          msg.className = "ok";
+          msg.textContent = "Added " + d.added_charts + " chart(s), " + d.added_rows + " size rows: " + d.brands.join(", ") + "." +
+            (d.replaced && d.replaced.length ? " Replaced " + d.replaced.length + " existing chart(s)." : "");
+          document.getElementById("file").value = "";
+          loadList();
+        } else {
+          msg.className = "bad";
+          msg.innerHTML = "";
+          d.problems.forEach(function (p) { msg.appendChild(el("div", "", p)); });
+        }
+      }).catch(function (e) { msg.className = "bad"; msg.textContent = e.message || "Could not reach the server."; });
+    };
+    reader.readAsText(f);
+  };
+
+  fetch("/admin/needs-key").then(function (r) { return r.json(); }).then(function (d) {
+    if (d.needs_key) document.getElementById("keybox").style.display = "block";
+  });
+
+  function loadPending() {
+    fetch("/admin/submitted?key=" + encodeURIComponent(keyValue())).then(function (r) { return r.json(); }).then(function (data) {
+      var box = document.getElementById("pending");
+      box.innerHTML = "";
+      if (data.detail) { box.textContent = "Type the admin key above to see this list."; return; }
+      if (!data.submitted || !data.submitted.length) { box.textContent = "Nothing waiting."; return; }
+      data.submitted.forEach(function (s) {
+        var row = el("div", "item");
+        var label = el("div", "", s.brand);
+        label.appendChild(el("span", "g", s.gender + ", " + s.sizes.map(function (z) { return z.size + " " + z.low + "-" + z.high; }).join(", ")));
+        var link = el("a", "", " chart link");
+        link.href = s.source_url; link.target = "_blank"; link.rel = "noopener";
+        label.appendChild(link);
+        var yes = el("button", "small", "Approve");
+        yes.onclick = function () {
+          fetch("/admin/submitted/" + s.id + "/approve?key=" + encodeURIComponent(keyValue()), { method: "POST" })
+            .then(function (r) { msg.className = r.ok ? "ok" : "bad"; msg.textContent = r.ok ? "Approved " + s.brand + "." : "Could not approve."; loadPending(); loadList(); });
+        };
+        var no = el("button", "small", "Reject");
+        no.onclick = function () {
+          fetch("/admin/submitted/" + s.id + "?key=" + encodeURIComponent(keyValue()), { method: "DELETE" })
+            .then(function () { loadPending(); });
+        };
+        row.appendChild(label); row.appendChild(yes); row.appendChild(no);
+        box.appendChild(row);
+      });
+    });
+  }
+  document.getElementById("export").onclick = function () {
+    window.location = "/admin/export?key=" + encodeURIComponent(keyValue());
+  };
+  document.getElementById("key").addEventListener("change", loadPending);
+  loadPending();
+  loadList();
+</script>
+</body>
+</html>
